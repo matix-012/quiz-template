@@ -26,6 +26,15 @@ otazky = [
         },
         "spravna_odpoved": "a",
     },
+        {
+        "otazka": "Jaký je hlavní město Francie?",
+        "moznosti": {
+            "a": "Londýn",
+            "b": "Paříž",
+            "c": "Řím",
+        },
+        "spravna_odpoved": "b",
+    },
 ]
 
 skore = 0
@@ -38,7 +47,7 @@ for polozka in otazky:
     print("b) " + polozka["moznosti"]["b"])
     print("c) " + polozka["moznosti"]["c"])
 
-    odpoved = input("Zadej písmeno odpovědi (a, b nebo c): ")
+    odpoved = input("Zadej písmeno odpovědi (a, b nebo c): ").lower()
 
     if odpoved == polozka["spravna_odpoved"]:
         print("Správně!")
@@ -47,5 +56,12 @@ for polozka in otazky:
         print("Špatně!")
 
     print()
+
+if skore == maximalni_skore:
+    print("Výborně!")
+elif skore >= maximalni_skore / 2:
+    print("Dobrá práce.")
+else:
+    print("Zkus to znovu")
 
 print("Získal/a jsi " + str(skore) + " ze " + str(maximalni_skore) + " bodů.")
